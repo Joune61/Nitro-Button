@@ -4,9 +4,9 @@ A VISE script for GTA VI story mode. In the game, nitro and the horn share one k
 
 [Türkçe aşağıda](#türkçe)
 
-[![Honking at full throttle with N, then nitro with Shift](resimler/onizleme.webp)](resimler/tanitim.mp4)
+[![Honking at full throttle with N, then nitro with Shift](resimler/onizleme.webp)](https://cdn.jsdelivr.net/gh/Joune61/Nitro-Button@main/resimler/tanitim.mp4)
 
-**[▶ Watch the video with sound (28 seconds)](resimler/tanitim.mp4)**
+**[▶ Watch the video with sound (28 seconds)](https://cdn.jsdelivr.net/gh/Joune61/Nitro-Button@main/resimler/tanitim.mp4)**
 
 ## What it does
 
@@ -93,7 +93,7 @@ Fan-made. Not affiliated with Rockstar Games.
 
 GTA VI hikâye modu için VISE betiği. Oyunda nitro ve korna aynı tuşta, bu yüzden nitrolu arabada tam gaz giderken korna çalınamıyor. Bu mod nitroyu sol `Shift`'e alır. Korna tuşu yalnızca korna çalar.
 
-**[▶ Videoyu sesli izle (28 saniye)](resimler/tanitim.mp4)**
+**[▶ Videoyu sesli izle (28 saniye)](https://cdn.jsdelivr.net/gh/Joune61/Nitro-Button@main/resimler/tanitim.mp4)**
 
 - Tam gazda sol `Shift`: nitro.
 - Korna tuşu: tam gazda bile yalnızca korna.
