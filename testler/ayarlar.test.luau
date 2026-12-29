@@ -1,0 +1,75 @@
+-- Gerçek VISE betik motorunda: betik yükleniyor mu, ayar dosyası doğru mu, eylemler doğru imzayla gidiyor mu.
+local T = require("vise_test")
+local GONDER, GIZLE = "PAD::SET_CONTROL_VALUE_NEXT_FRAME", "PAD::DISABLE_CONTROL_ACTION"
+local KORNA = vise.joaat("INPUT_VEH_HORN")
+
+-- Sahte oyun bütün eylemler için aynı değeri verir; bu yüzden gaz varken korna da basılı görünür.
+local function hazirla(eylem)
+    T.reset()
+    T.fake("PLAYER::PLAYER_PED_ID", "h", 1)
+    T.fake("PED::IS_PED_IN_ANY_VEHICLE", "b", true)
+    T.fake("PED::GET_VEHICLE_PED_IS_USING", "h", 50)
+    T.fake("VEHICLE::GET_DRIVER_OF_VEHICLE", "h", 1)
+    T.fake("ENTITY::GET_ENTITY_MODEL", "u64", 1001)
+    T.fake("VEHICLE::IS_THIS_MODEL_A_CAR", "b", true)
+    T.fake("VEHICLE::_HAS_NITROUS", "b", true)
+    T.fake("PAD::GET_CONTROL_NORMAL", "f32", eylem)
+    T.wait(300)
+end
+
+T.test("ayar dosyası ilk açılışta varsayılanlarla oluşur", function()
+    local d, var = T.storage_read("Nitro_Button")
+    T.truthy(var)
+    T.equal(d, { enabled = "on", key = "LShift", horn_only = "on", horn_key = "auto", force = "off" })
+    T.logged("yüklendi; tuş LSHIFT")
+end)
+
+T.test("ekran açık sayılırken hiçbir eyleme dokunulmaz", function()
+    hazirla(0)
+    T.assert_not_called(GIZLE)
+    T.fake("PAD::GET_CONTROL_NORMAL", "f32", 1)
+    -- Çark eylemi de 1 göründüğü için ekran açık sayılır; hiçbir şeye dokunulmamalı.
+    T.wait(200)
+    T.assert_not_called(GIZLE)
+    T.assert_not_called(GONDER)
+end)
+
+T.test("gaz yokken Shift hiçbir şey göndermez", function()
+    hazirla(0)
+    T.hold("LSHIFT"); T.wait(200)
+    T.assert_not_called(GONDER) -- gaz yok
+    T.release("LSHIFT")
+end)
+
+T.test("korna tuşu öğrenilir ve dosyaya yazılır", function()
+    hazirla(0)
+    T.hold("N")
+    T.fake_seq("PAD::GET_CONTROL_NORMAL", "f32", { 0, 0, 1, 0 }) -- iki gaz eylemi, korna, çark
+    T.wait(100)
+    T.release("N"); T.wait(50)
+    T.logged("korna tuşu öğrenildi: N")
+    T.equal(T.storage_read("Nitro_Button").horn_key, "N")
+end)
+
+T.test("tuş ayarı dosyadan gelir, tanınmayan değer varsayılana döner", function()
+    T.storage_seed("Nitro_Button", { key = "b", horn_only = "belki", horn_key = "N OLMAZ", force = 7 })
+    T.reload("Nitro_Button")
+    T.wait(300)
+    T.logged("yüklendi; tuş B")
+    T.logged("ayar tanınmadı: horn_only")
+    T.logged("ayar tanınmadı: horn_key")
+    T.logged("ayar tanınmadı: force")
+    T.storage_seed("Nitro_Button", { key = "YOKBOYLE" })
+    T.reload("Nitro_Button")
+    T.wait(300)
+    T.logged("ayar tanınmadı: key")
+end)
+
+T.test("enabled = off iken hiçbir şey yapmaz", function()
+    T.storage_seed("Nitro_Button", { enabled = "off" })
+    T.reload("Nitro_Button")
+    T.wait(300)
+    T.logged("ayardan kapalı")
+    hazirla(0)
+    T.assert_not_called("PLAYER::PLAYER_PED_ID")
+end)

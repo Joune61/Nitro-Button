@@ -1,0 +1,12 @@
+# Derlenen dosyalar ve sürüm paketleri depoya değil, Releases bölümüne konur
+cikti/
+*.exe
+*.zip
+*.log
+__pycache__/
+# Yerel çalışma notları
+tasks/
+Nitro-Button.md
+deneme/
+Thumbs.db
+desktop.ini

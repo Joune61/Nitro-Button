@@ -1,0 +1,25 @@
+{
+  "ad": "Nitro Button",
+  "surum": "1.0.0",
+  "ana": "scripts/Nitro_Button.luau",
+  "alt": {
+    "tr": "Nitroyu korna tuşundan ayırır",
+    "en": "Separates nitro from the horn key",
+    "de": "Trennt das Nitro von der Hupentaste",
+    "fr": "Sépare la nitro de la touche klaxon",
+    "es": "Separa el nitro de la tecla del claxon",
+    "pt": "Separa o nitro da tecla da buzina",
+    "ru": "Отделяет нитро от клавиши гудка",
+    "zh": "将氮气与喇叭键分开"
+  },
+  "son": {
+    "tr": "Oyunu aç, nitrolu bir arabada tam gaz ver ve sol Shift'e bas. Korna tuşu artık yalnızca korna çalar.",
+    "en": "Start the game, go full throttle in a car with nitro and hold left Shift. The horn key now only sounds the horn.",
+    "de": "Starte das Spiel, gib in einem Auto mit Nitro Vollgas und halte die linke Umschalttaste. Die Hupentaste hupt jetzt nur noch.",
+    "fr": "Lancez le jeu, accélérez à fond dans une voiture avec nitro et maintenez Maj gauche. La touche klaxon ne fait plus que klaxonner.",
+    "es": "Abre el juego, acelera a fondo en un coche con nitro y mantén Mayús izquierda. La tecla del claxon ahora solo toca el claxon.",
+    "pt": "Abra o jogo, acelere fundo em um carro com nitro e segure Shift esquerdo. A tecla da buzina agora só buzina.",
+    "ru": "Запустите игру, дайте полный газ в машине с нитро и удерживайте левый Shift. Клавиша гудка теперь только сигналит.",
+    "zh": "启动游戏，在装有氮气的车上全油门并按住左 Shift。喇叭键现在只会鸣笛。"
+  }
+}
